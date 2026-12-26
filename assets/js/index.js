@@ -1,6 +1,6 @@
 // Unga number inga podunga: country code 91 + 10 digits (space, + venam)
-const CALL_NUMBER = "917305474888";
-const WHATSAPP_NUMBER = "917305474888";
+const CALL_NUMBER = "917305574888";
+const WHATSAPP_NUMBER = "917305574888";
 
 const businesses = [
   ["https://images.unsplash.com/photo-1706808849777-96e0d7be3bb7?auto=format&fit=crop&w=800&q=70", "Independent Houses", "Land, planning, construction and sale of individual houses."],
@@ -27,6 +27,19 @@ businesses.forEach(([image, title, text]) => {
     `<article class="card reveal" tabindex="0" data-type="${title}"><div class="photo"><img src="${image}" alt="${title}" loading="lazy"></div><h3>${title}</h3><p>${text}</p></article>`);
   $("#type").add(new Option(title));
 });
+
+// Completed projects gallery
+for (let i = 1; i <= 6; i++) {
+  $("#gallery").insertAdjacentHTML("beforeend",
+    `<button class="shot reveal" type="button"><img src="project${i}.jpg" alt="Completed project ${i}" loading="lazy"><span>Completed Project ${i}</span></button>`);
+}
+$$(".shot").forEach(b => b.addEventListener("click", () => {
+  const img = b.querySelector("img");
+  $("#big").src = img.src;
+  $("#big").alt = img.alt;
+  $("#viewer").showModal();
+}));
+$("#viewer").addEventListener("click", e => { if (e.target.id !== "big") $("#viewer").close(); });
 
 // Card / button click -> enquiry form
 $$("[data-type]").forEach(el => {
